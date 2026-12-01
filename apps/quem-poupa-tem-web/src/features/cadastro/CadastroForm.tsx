@@ -1,5 +1,7 @@
 import { useState } from "react";
-// import { calcularSha256 } from "../../utils/sha256";
+import { calcularSha256 } from "../../utils/sha256";
+import { cadastrarCliente } from "../../services/clientes";
+import { ErroCadastro } from "../../services/clientes.errors";
 import "./cadastro-form.css";
 
 function CadastroForm() {
@@ -15,8 +17,13 @@ function CadastroForm() {
     mensagem: string;
   } | null>(null);
 
+  const [enviando, setEnviando] = useState(false);
+  const [erroGeral, setErroGeral] = useState<string | null>(null);
+
   async function enviar(evento: React.SubmitEvent<HTMLFormElement>) {
     evento.preventDefault();
+
+    setErroGeral(null);
 
     const nomeLimpo = nome.trim();
     const sobrenomeLimpo = sobrenome.trim();
@@ -86,15 +93,41 @@ function CadastroForm() {
 
     setErro(null);
 
-    // const senhaHash = await calcularSha256(senha);
+    setEnviando(true);
 
-    alert("Validação concluída!");
+    try {
+      const senhaHash = await calcularSha256(senha);
 
-    setNome("");
-    setSobrenome("");
-    setEmail("");
-    setSenha("");
-    setConfSenha("");
+      const resposta = await cadastrarCliente({
+        nome: nomeLimpo,
+        sobrenome: sobrenomeLimpo,
+        email: emailLimpo,
+        senha: senhaHash,
+      });
+
+      alert(`Conta criada: ${resposta.dados.numeroConta}`);
+
+      setNome("");
+      setSobrenome("");
+      setEmail("");
+      setSenha("");
+      setConfSenha("");
+    } catch (erro) {
+      if (erro instanceof ErroCadastro && erro.status === 409) {
+        setErro({
+          campo: "email",
+          mensagem: "Este e-mail já está cadastrado.",
+        });
+      } else if (erro instanceof ErroCadastro && erro.status === 400) {
+        setErroGeral("Confira os dados e tente novamente.");
+      } else {
+        setErroGeral(
+          "Não foi possível concluir o cadastro agora. Tente novamente.",
+        );
+      }
+    } finally {
+      setEnviando(false);
+    }
   }
 
   return (
@@ -190,7 +223,15 @@ function CadastroForm() {
         )}
       </div>
 
-      <button type="submit">Enviar inscrição</button>
+      <button type="submit" disabled={enviando}>
+        {enviando ? "Enviando..." : "Enviar inscrição"}
+      </button>
+
+      {erroGeral && (
+        <p className="cadastro-erro" role="alert">
+          {erroGeral}
+        </p>
+      )}
     </form>
   );
 }

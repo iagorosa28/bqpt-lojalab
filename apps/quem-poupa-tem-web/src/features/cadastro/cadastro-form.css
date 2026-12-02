@@ -92,3 +92,12 @@
 
   text-align: center;
 }
+
+.cadastro-sucesso {
+  color: darkgreen;
+  font-weight: 600;
+  margin-top: 7px;
+  margin-bottom: 7px;
+
+  text-align: center;
+}

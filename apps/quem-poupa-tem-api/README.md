@@ -2,8 +2,8 @@
 
 API em TypeScript com Node.js, Express, PostgreSQL (`pg`), Argon2id, Vitest e
 Supertest. Disponibiliza `GET /health` e `POST /clientes` para cadastro de cliente
-e abertura de conta fictícia na mesma transação. A interface React de cadastro
-será desenvolvida separadamente.
+e abertura de conta fictícia na mesma transação. A
+[interface React de cadastro](../quem-poupa-tem-web/README.md) consome esses endpoints.
 
 ## Pré-requisitos
 

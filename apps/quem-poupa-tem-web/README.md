@@ -1,8 +1,8 @@
 # Frontend do Banco Quem Poupa Tem
 
-Interface inicial em React, Vite e TypeScript que consulta a saúde da API e
-apresenta carregamento, sucesso ou erro. Ainda não possui formulário de cadastro
-nem funcionalidades bancárias.
+Interface em React, Vite e TypeScript para cadastrar clientes e abrir contas
+fictícias no Banco Quem Poupa Tem. A página consulta a disponibilidade da API e
+mostra a confirmação do cadastro em um toast e abaixo do formulário.
 
 ## Execução local
 
@@ -24,32 +24,35 @@ Abra o endereço informado pelo Vite, normalmente
 [http://localhost:5173](http://localhost:5173). A porta pode mudar se estiver
 ocupada. Use `Ctrl+C` para encerrar cada processo.
 
-O proxy em `vite.config.ts` encaminha `/api/health` para
-`http://localhost:3000/health`. Esse proxy funciona apenas no desenvolvimento;
-uma publicação precisará configurar o encaminhamento de `/api` no servidor.
+O proxy em `vite.config.ts` encaminha `/api/health` e `/api/clientes` para
+`/health` e `/clientes` na API em `http://localhost:3000`. Esse encaminhamento
+funciona apenas durante o desenvolvimento. Para publicar, configure `/api` no
+servidor.
 
 ## Scripts e verificações
 
 Na pasta `apps/quem-poupa-tem-web`:
 
-| Comando            | Finalidade                             |
-| ------------------ | -------------------------------------- |
-| `pnpm run dev`     | Iniciar o servidor Vite.               |
-| `pnpm run lint`    | Verificar o código com ESLint.         |
-| `pnpm run build`   | Verificar tipos e gerar `dist`.        |
-| `pnpm run preview` | Conferir localmente o build existente. |
+| Comando               | Finalidade                                 |
+| --------------------- | ------------------------------------------ |
+| `pnpm run dev`        | Iniciar o servidor Vite.                   |
+| `pnpm run lint`       | Verificar o código com ESLint.             |
+| `pnpm run test`       | Executar os testes automatizados.          |
+| `pnpm run test:watch` | Reexecutar os testes ao salvar alterações. |
+| `pnpm run build`      | Verificar tipos e gerar `dist`.            |
+| `pnpm run preview`    | Conferir localmente o build existente.     |
 
-Gere um novo build após alterar o código antes de usar `preview`. Ele serve
-para conferência local, não como servidor de produção. Para formatação, use
-os comandos da raiz descritos no README principal.
+Para conferir a formatação a partir desta pasta, use `pnpm -w run format:check`.
 
-O frontend ainda não possui testes automatizados. Após lint e build, confira
-no navegador os estados de carregamento, sucesso com a API ligada e erro com
-a API desligada. Recarregue a página após religar a API: não há novas tentativas
-automáticas. Lint e build não substituem essa verificação de comportamento.
+Os testes usam Vitest e React Testing Library com as dependências externas
+simuladas. A API e o PostgreSQL podem ficar desligados durante a execução.
+Para validar a integração manualmente, suba os dois serviços e confira o cadastro
+no navegador com dados fictícios.
 
 ## Estrutura
 
-- `src/App.tsx`: tela e estados da consulta.
-- `src/services`: comunicação HTTP com a API.
-- `src/main.tsx` e arquivos CSS: inicialização e estilos.
+- `src/App.tsx` mostra o estado da API e o formulário.
+- `src/features/cadastro` contém o formulário e seus estilos.
+- `src/components/toast` contém o toast de sucesso reutilizável.
+- `src/services` reúne as chamadas HTTP.
+- `src/test` contém a configuração e os testes do frontend.

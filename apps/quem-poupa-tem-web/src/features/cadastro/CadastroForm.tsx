@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { calcularSha256 } from "../../utils/sha256";
-import { cadastrarCliente } from "../../services/clientes";
-import { ErroCadastro } from "../../services/clientes.errors";
-import { ToastSucesso } from "../../components/ToastSucesso";
+import { cadastrarCliente } from "../../services/clientes/clientes";
+import { ErroCadastro } from "../../services/clientes/clientes.errors";
+import { ToastSucesso } from "../../components/toast/ToastSucesso";
 import "./cadastro-form.css";
 
 function CadastroForm() {

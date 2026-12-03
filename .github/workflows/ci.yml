@@ -52,6 +52,8 @@ jobs:
 
       - name: Verificar lint do frontend
         run: pnpm --filter quem-poupa-tem-web lint
+      - name: Executar testes do frontend
+        run: pnpm --filter quem-poupa-tem-web test
       - name: Compilar frontend
         run: pnpm --filter quem-poupa-tem-web build
 

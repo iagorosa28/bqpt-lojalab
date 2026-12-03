@@ -50,6 +50,7 @@ antes de executar a suíte completa. Na raiz:
 ```powershell
 pnpm format:check
 pnpm --filter quem-poupa-tem-web lint
+pnpm --filter quem-poupa-tem-web test
 pnpm --filter quem-poupa-tem-web build
 pnpm --filter quem-poupa-tem-api typecheck
 pnpm --filter quem-poupa-tem-api test

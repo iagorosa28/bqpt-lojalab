@@ -1,0 +1,40 @@
+.toast-posicao {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+.toast-sucesso {
+  width: min(22rem, calc(100% - 2rem));
+  padding: 1rem;
+  border-radius: 10px;
+
+  background-color: lightgreen;
+  color: black;
+  text-align: center;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 20%);
+
+  border: 2px solid black;
+  font-weight: 700;
+  padding-inline: 3rem;
+}
+
+.toast-sucesso button {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid #333;
+  border-radius: 10px;
+  background-color: lightyellow;
+  color: black;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.toast-sucesso button:hover {
+  background-color: yellow;
+}

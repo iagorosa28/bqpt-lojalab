@@ -1,14 +1,9 @@
 import * as argon2 from "argon2";
 import { ErroValidacao } from "../../errors/erro-validacao.js";
 import { registrarCliente } from "./clientes.repository.js";
-import type {
-  DadosCadastroCliente,
-  ResultadoCadastro,
-} from "./clientes.types.js";
+import type { DadosCadastroCliente } from "./clientes.types.js";
 
-async function cadastrarCliente(
-  dados: DadosCadastroCliente,
-): Promise<ResultadoCadastro> {
+async function cadastrarCliente(dados: DadosCadastroCliente): Promise<void> {
   if (typeof dados !== "object" || dados === null || Array.isArray(dados)) {
     throw new ErroValidacao("Os dados do cadastro devem ser um objeto.");
   }
@@ -61,14 +56,12 @@ async function cadastrarCliente(
     type: argon2.argon2id,
   });
 
-  const resultado = await registrarCliente({
+  await registrarCliente({
     email: emailNormalizado,
     nome,
     sobrenome,
     senhaHash,
   });
-
-  return resultado;
 }
 
 export { cadastrarCliente };

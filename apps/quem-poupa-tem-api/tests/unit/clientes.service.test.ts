@@ -27,11 +27,7 @@ beforeEach(() => {
 
   vi.mocked(argon2.hash).mockResolvedValue("hash-ficticio");
 
-  vi.mocked(registrarCliente).mockResolvedValue({
-    nome: "Ana",
-    sobrenome: "Silva",
-    numeroConta: "00000001",
-  });
+  vi.mocked(registrarCliente).mockResolvedValue(undefined);
 });
 
 // Sucesso e preparação dos dados
@@ -39,13 +35,7 @@ beforeEach(() => {
 test("Deve cadastrar com dados válidos.", async () => {
   const cliente = criarDadosCliente();
 
-  const resultado = await cadastrarCliente(cliente);
-
-  expect(resultado).toEqual({
-    nome: cliente.nome,
-    sobrenome: cliente.sobrenome,
-    numeroConta: "00000001",
-  });
+  await cadastrarCliente(cliente);
 
   expect(argon2.hash).toHaveBeenCalledTimes(1);
   expect(registrarCliente).toHaveBeenCalledTimes(1);

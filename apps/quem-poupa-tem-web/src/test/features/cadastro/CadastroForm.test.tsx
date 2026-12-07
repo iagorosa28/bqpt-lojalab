@@ -16,11 +16,6 @@ vi.mock("../../../utils/sha256", () => ({
 
 const respostaSucesso = {
   mensagem: "Cadastro realizado com sucesso.",
-  dados: {
-    nome: "Ana",
-    sobrenome: "Silva",
-    numeroConta: "00000001",
-  },
 };
 
 beforeEach(() => {

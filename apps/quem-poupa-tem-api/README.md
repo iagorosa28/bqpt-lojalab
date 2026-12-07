@@ -176,17 +176,12 @@ Sucesso (`201`):
 
 ```json
 {
-  "mensagem": "Cadastro realizado com sucesso.",
-  "dados": {
-    "nome": "Cliente",
-    "sobrenome": "Teste",
-    "numeroConta": "00000001"
-  }
+  "mensagem": "Cadastro realizado com sucesso."
 }
 ```
 
-O número é gerado pelo banco com oito dígitos; não é necessariamente o do exemplo.
-A conta começa com saldo zero e data de criação preenchida.
+O cadastro cria uma conta com número de oito dígitos gerado pelo banco, saldo
+inicial zero e data de criação preenchida.
 
 | Status | Situação e resposta                                                                      |
 | ------ | ---------------------------------------------------------------------------------------- |

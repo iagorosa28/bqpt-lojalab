@@ -35,7 +35,6 @@ test("Deve cadastrar cliente e responder com 201", async () => {
 
   expect(resposta.body).toEqual({
     mensagem: "Cadastro realizado com sucesso.",
-    dados: resultadoCadastro,
   });
 
   expect(cadastrarCliente).toHaveBeenCalledTimes(1);

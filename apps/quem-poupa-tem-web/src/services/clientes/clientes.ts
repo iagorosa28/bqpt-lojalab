@@ -9,11 +9,6 @@ type CadastroRequest = {
 
 type CadastroResponse = {
   mensagem: string;
-  dados: {
-    nome: string;
-    sobrenome: string;
-    numeroConta: string;
-  };
 };
 
 async function cadastrarCliente(

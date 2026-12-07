@@ -21,13 +21,7 @@ test("Deve cadastrar cliente e responder com 201", async () => {
     senha: "0123456789abcdef".repeat(4),
   };
 
-  const resultadoCadastro = {
-    nome: "Ana",
-    sobrenome: "Silva",
-    numeroConta: "00000001",
-  };
-
-  vi.mocked(cadastrarCliente).mockResolvedValue(resultadoCadastro);
+  vi.mocked(cadastrarCliente).mockResolvedValue(undefined);
 
   const resposta = await request(app).post("/clientes").send(dados);
 
@@ -35,7 +29,6 @@ test("Deve cadastrar cliente e responder com 201", async () => {
 
   expect(resposta.body).toEqual({
     mensagem: "Cadastro realizado com sucesso.",
-    dados: resultadoCadastro,
   });
 
   expect(cadastrarCliente).toHaveBeenCalledTimes(1);

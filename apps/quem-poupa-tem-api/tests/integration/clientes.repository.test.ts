@@ -46,16 +46,10 @@ afterAll(async () => {
   await pool.end();
 });
 
-test("Deve cadastrar cliente e conta, conferindo o retorno e os dados persistidos.", async () => {
+test("Deve cadastrar cliente e conta, conferindo os dados persistidos.", async () => {
   const dados = criarDadosCliente();
 
-  const resultado = await registrarCliente(dados);
-
-  expect(resultado).toMatchObject({
-    nome: dados.nome,
-    sobrenome: dados.sobrenome,
-  });
-  expect(resultado.numeroConta).toMatch(/^[0-9]{8}$/);
+  await registrarCliente(dados);
 
   const consultaCliente = await pool.query(
     "SELECT id, email, nome, sobrenome, senha_hash FROM clientes WHERE email = $1",
@@ -84,44 +78,39 @@ test("Deve cadastrar cliente e conta, conferindo o retorno e os dados persistido
 
   expect(conta).toMatchObject({
     cliente_id: cliente.id,
-    numero_conta: resultado.numeroConta,
     saldo: "0.00",
   });
 
+  expect(conta.numero_conta).toMatch(/^[0-9]{8}$/);
   expect(conta.criado_em).toBeInstanceOf(Date);
   expect(Number.isNaN(conta.criado_em.getTime())).toBe(false);
 });
 
-test("Deve rejeitar email duplicado e preservar o cadastro original.", async () => {
+test("Deve rejeitar e-mail duplicado e preservar o cadastro original.", async () => {
   const dados = criarDadosCliente();
 
-  const resultado = await registrarCliente(dados);
+  await registrarCliente(dados);
+
+  const buscarCliente = "SELECT id FROM clientes WHERE email = $1";
+  const clienteAntes = await pool.query(buscarCliente, [dados.email]);
+  expect(clienteAntes.rows).toHaveLength(1);
+
+  const clienteId = clienteAntes.rows[0].id;
+  const buscarConta = "SELECT numero_conta FROM contas WHERE cliente_id = $1";
+
+  const contaAntes = await pool.query(buscarConta, [clienteId]);
+  expect(contaAntes.rows).toHaveLength(1);
+  const numeroContaOriginal = contaAntes.rows[0].numero_conta;
 
   await expect(registrarCliente(dados)).rejects.toBeInstanceOf(
     ErroEmailDuplicado,
   );
 
-  const consultaId = await pool.query(
-    "SELECT id FROM clientes WHERE email = $1",
-    [dados.email],
-  );
+  const clienteDepois = await pool.query(buscarCliente, [dados.email]);
+  expect(clienteDepois.rows).toEqual([{ id: clienteId }]);
 
-  expect(consultaId.rows).toHaveLength(1);
-
-  const cliente = consultaId.rows[0];
-
-  const consultaNumeroConta = await pool.query(
-    "SELECT numero_conta FROM contas WHERE cliente_id = $1",
-    [cliente.id],
-  );
-
-  expect(consultaNumeroConta.rows).toHaveLength(1);
-
-  const conta = consultaNumeroConta.rows[0];
-
-  expect(conta).toMatchObject({
-    numero_conta: resultado.numeroConta,
-  });
+  const contaDepois = await pool.query(buscarConta, [clienteId]);
+  expect(contaDepois.rows).toEqual([{ numero_conta: numeroContaOriginal }]);
 });
 
 test("Deve desfazer a criação do cliente quando a criação da conta falhar.", async () => {

@@ -1,11 +1,9 @@
 import { DatabaseError } from "pg";
 import { pool } from "../../db/pool.js";
 import { ErroEmailDuplicado } from "./clientes.errors.js";
-import type { DadosCliente, ResultadoCadastro } from "./clientes.types.js";
+import type { DadosCliente } from "./clientes.types.js";
 
-async function registrarCliente(
-  dados: DadosCliente,
-): Promise<ResultadoCadastro> {
+async function registrarCliente(dados: DadosCliente): Promise<void> {
   const client = await pool.connect();
 
   try {
@@ -18,18 +16,11 @@ async function registrarCliente(
 
     const clienteId = resultadoCliente.rows[0].id;
 
-    const resultadoConta = await client.query<{ numero_conta: string }>(
-      "INSERT INTO contas (cliente_id) VALUES ($1) RETURNING numero_conta",
-      [clienteId],
-    );
+    await client.query("INSERT INTO contas (cliente_id) VALUES ($1)", [
+      clienteId,
+    ]);
 
     await client.query("COMMIT");
-
-    return {
-      nome: dados.nome,
-      sobrenome: dados.sobrenome,
-      numeroConta: resultadoConta.rows[0].numero_conta,
-    };
   } catch (erro) {
     await client.query("ROLLBACK");
 

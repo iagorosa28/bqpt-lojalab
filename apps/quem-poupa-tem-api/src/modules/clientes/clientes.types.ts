@@ -12,10 +12,4 @@ type DadosCliente = {
   senhaHash: string;
 };
 
-type ResultadoCadastro = {
-  nome: string;
-  sobrenome: string;
-  numeroConta: string;
-};
-
-export type { DadosCadastroCliente, DadosCliente, ResultadoCadastro };
+export type { DadosCadastroCliente, DadosCliente };

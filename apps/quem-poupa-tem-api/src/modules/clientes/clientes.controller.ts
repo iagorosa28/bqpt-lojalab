@@ -5,15 +5,10 @@ import { cadastrarCliente as cadastrarClienteService } from "./clientes.service.
 
 async function cadastrarCliente(req: Request, res: Response) {
   try {
-    const cliente = await cadastrarClienteService(req.body);
+    await cadastrarClienteService(req.body);
 
     return res.status(201).json({
       mensagem: "Cadastro realizado com sucesso.",
-      dados: {
-        nome: cliente.nome,
-        sobrenome: cliente.sobrenome,
-        numeroConta: cliente.numeroConta,
-      },
     });
   } catch (erro) {
     if (erro instanceof ErroValidacao) {

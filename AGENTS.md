@@ -28,8 +28,11 @@ arquitetura, testes, APIs e integração, desenvolvendo a autonomia técnica de 
 | Backends independentes           | Node.js + Express                                          |
 | Banco de dados do BQPT           | PostgreSQL com `pg`, SQL manual e consultas parametrizadas |
 | Banco de dados da LojaLab        | MongoDB com Mongoose                                       |
-| Testes unitários e de integração | Vitest e Supertest                                         |
-| Testes de interface              | Cypress, em uma etapa posterior                            |
+| Testes de backend                | Vitest e Supertest para testes pertinentes à API. Testes de integração com PostgreSQL quando necessários. |
+| Testes de frontend React         | Vitest, React Testing Library e jsdom para testes automatizados de componentes e comportamentos da interface, já configurados no BQPT. |
+| E2E do BQPT                      | Cypress, em uma etapa posterior                            |
+| E2E da LojaLab                   | Playwright, em uma etapa posterior                         |
+| E2E da integração Banco–LojaLab   | Ferramenta ainda não definida                              |
 
 - Organizar os backends por funcionalidades, com routes, controllers, services e
   repositories conforme a necessidade.
